@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>DB Lab</title>
+  <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .card { border: 1px solid #ddd; padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 16px; }
+    button { cursor: pointer; }
+    form { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    pre { background:#f7f7f7; padding:8px; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <h1>DB Lab – Localhost Console</h1>
+
+  <div class="row">
+    <!-- Postgres -->
+    <div class="card">
+      <h3>Postgres (Users)</h3>
+      <form hx-post="/pg/add" hx-target="#pg-rows" hx-swap="outerHTML">
+        <input name="name" placeholder="Name" required>
+        <input name="email" placeholder="Email" required>
+        <button type="submit">Add</button>
+      </form>
+      <button hx-get="/pg/list" hx-target="#pg-rows" hx-swap="outerHTML">Show</button>
+      <pre id="pg-rows">{{ pg_rows }}</pre>
+    </div>
+
+    <!-- Mongo -->
+    <div class="card">
+      <h3>MongoDB (Messages)</h3>
+      <form hx-post="/mongo/add" hx-target="#mongo-rows" hx-swap="outerHTML">
+        <input name="frm" placeholder="From" required>
+        <input name="to" placeholder="To" required>
+        <input name="msg" placeholder="Message" required>
+        <button type="submit">Send</button>
+      </form>
+      <button hx-get="/mongo/list" hx-target="#mongo-rows" hx-swap="outerHTML">Show</button>
+      <pre id="mongo-rows">{{ mongo_rows }}</pre>
+    </div>
+
+    <!-- Cassandra -->
+    <div class="card">
+      <h3>Cassandra (Logs)</h3>
+      <form hx-post="/cas/add" hx-target="#cas-rows" hx-swap="outerHTML">
+        <input name="user_id" placeholder="user_id" required>
+        <input name="action" placeholder="action" required>
+        <button type="submit">Add</button>
+      </form>
+      <button hx-get="/cas/list" hx-target="#cas-rows" hx-swap="outerHTML">Show</button>
+      <pre id="cas-rows">{{ cas_rows }}</pre>
+    </div>
+
+    <!-- Redis -->
+    <div class="card">
+      <h3>Redis (Cache)</h3>
+      <form hx-post="/redis/add" hx-target="#redis-rows" hx-swap="outerHTML">
+        <input name="uid" placeholder="user id" required>
+        <input name="name" placeholder="name" required>
+        <button type="submit">Cache 60s</button>
+      </form>
+      <form hx-get="/redis/get" hx-target="#redis-rows" hx-swap="outerHTML">
+        <input name="uid" placeholder="user id" required>
+        <button type="submit">Get</button>
+      </form>
+      <pre id="redis-rows">{{ redis_val }}</pre>
+    </div>
+
+    <!-- InfluxDB -->
+    <div class="card">
+      <h3>InfluxDB (CPU Metrics)</h3>
+      <form hx-post="/inf/add" hx-target="#inf-rows" hx-swap="outerHTML">
+        <input name="value" placeholder="0.64" type="number" step="0.01" min="0" max="1" required>
+        <button type="submit">Add</button>
+      </form>
+      <button hx-get="/inf/list" hx-target="#inf-rows" hx-swap="outerHTML">Show</button>
+      <pre id="inf-rows">{{ inf_rows }}</pre>
+    </div>
+
+    <!-- Neo4j -->
+    <div class="card">
+      <h3>Neo4j (Friendships)</h3>
+      <form hx-post="/neo/add" hx-target="#neo-rows" hx-swap="outerHTML">
+        <input name="a" placeholder="User A" required>
+        <input name="b" placeholder="User B" required>
+        <button type="submit">Add</button>
+      </form>
+      <button hx-get="/neo/list" hx-target="#neo-rows" hx-swap="outerHTML">Show</button>
+      <pre id="neo-rows">{{ neo_rows }}</pre>
+    </div>
+  </div>
+</body>
+</html>

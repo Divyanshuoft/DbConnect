@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pg
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports: ["5432:5432"]
+
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports: ["27017:27017"]
+
+  cassandra:
+    image: cassandra:4
+    container_name: cass
+    ports: ["9042:9042"]
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7
+    container_name: redis
+    ports: ["6379:6379"]
+
+  influx:
+    image: influxdb:1.8
+    container_name: influx
+    ports: ["8086:8086"]
+
+  neo4j:
+    image: neo4j:5
+    container_name: neo
+    environment:
+      NEO4J_AUTH: neo4j/test1234
+    ports:
+      - "7474:7474"
+      - "7687:7687"
