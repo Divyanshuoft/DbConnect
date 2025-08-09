@@ -1,22 +1,23 @@
-import psycopg2, os
+import os
+import psycopg2
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def _conn():
-    return psycopg2.connect(
-        host="localhost", port=5432,
-        user=os.getenv("POSTGRES_USER","postgres"),
-        password=os.getenv("POSTGRES_PASSWORD","pass"),
-        dbname=os.getenv("POSTGRES_DB","postgres")
-    )
+    return psycopg2.connect(os.environ["PG_DSN"])
 
 def add_user(name, email):
-    with _conn() as conn, conn.cursor() as cur:
-        cur.execute("CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY, name TEXT, email TEXT)")
-        cur.execute("INSERT INTO users(name,email) VALUES (%s,%s) RETURNING id", (name, email))
-        new_id = cur.fetchone()[0]
-    return {"id": new_id, "name": name, "email": email}
+    with _conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, name TEXT, email TEXT)"
+            )
+            cur.execute("INSERT INTO users (name, email) VALUES (%s, %s)", (name, email))
+    print(f"Added user: {name}, {email}")
 
 def list_users():
-    with _conn() as conn, conn.cursor() as cur:
-        cur.execute("SELECT id,name,email FROM users ORDER BY id")
-        rows = cur.fetchall()
-    return [{"id": r[0], "name": r[1], "email": r[2]} for r in rows]
+    with _conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT id, name, email FROM users")
+            return cur.fetchall()
