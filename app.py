@@ -1,5 +1,8 @@
 from flask import Flask, render_template, request, jsonify
 import json
+import os
+import requests
+
 from dotenv import load_dotenv
 
 # Load .env once so scripts/* can read PG_DSN / MONGO_URI, etc.
@@ -73,9 +76,15 @@ def mongo_health():
         return jsonify({"ok": False, "error": str(e)}), 500
 
 # -------- Cassandra --------
+# in app.py
 @app.post("/cas/add")
 def cas_add():
-    _ = add_log(request.form["user_id"], request.form["action"])
+    data = request.get_json(silent=True) or request.form
+    user_id = data.get("user_id")
+    action  = data.get("action")
+    if not (user_id and action):
+        return _rows_div({"error":"Missing user_id or action"}, "cas"), 400
+    _ = add_log(user_id, action)
     rows = _safe(list_logs)
     return _rows_div(rows, "cas")
 
@@ -84,6 +93,30 @@ def cas_list():
     rows = _safe(list_logs)
     return _rows_div(rows, "cas")
 
+@app.get("/cas/health")
+def cas_health():
+    try:
+        # Ensure env vars exist
+        endpoint = os.getenv("ASTRA_DB_API_ENDPOINT")
+        token = os.getenv("ASTRA_DB_APPLICATION_TOKEN")
+        if not endpoint or not token:
+            return jsonify({"status": "error", "message": "Missing Astra DB env vars"}), 500
+
+        url = f"{endpoint.rstrip('/')}/api/rest/v2/schemas/keyspaces"
+        r = requests.get(
+            url,
+            headers={"X-Cassandra-Token": token},
+            timeout=5
+        )
+
+        if r.status_code == 200:
+            return jsonify({"status": "ok", "data": r.json()}), 200
+        else:
+            return jsonify({"status": "error", "code": r.status_code, "body": r.text}), 500
+
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+    
 # -------- Redis (Cloud) --------
 @app.post("/redis/add")
 def redis_add():
