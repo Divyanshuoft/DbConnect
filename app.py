@@ -196,14 +196,28 @@ def inf_health():
 # -------- Neo4j --------
 @app.post("/neo/add")
 def neo_add():
-    _ = add_friendship(request.form["a"], request.form["b"])
+    from scripts.neo4j_demo import add_friendship, list_friendships
+    data = request.get_json(silent=True) or request.form
+    a = data.get("a"); b = data.get("b")
+    if not a or not b:
+        return _rows_div({"error":"need a & b"}, "neo"), 400
+    _ = add_friendship(a, b)
     rows = _safe(list_friendships)
     return _rows_div(rows, "neo")
 
 @app.get("/neo/list")
 def neo_list():
+    from scripts.neo4j_demo import list_friendships
     rows = _safe(list_friendships)
     return _rows_div(rows, "neo")
+
+@app.get("/neo/health")
+def neo_health():
+    from scripts.neo4j_demo import health
+    try:
+        return health()
+    except Exception as e:
+        return {"status":"error","message":str(e)}, 500
 
 # -------- helpers --------
 def _safe(fn):

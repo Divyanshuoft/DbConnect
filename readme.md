@@ -19,20 +19,24 @@
 
 DB Connect is an interactive learning platform that demonstrates **six different database paradigms** in action. Whether you're a student, developer, or database enthusiast, this project provides hands-on experience with diverse data storage solutions through both a web interface and command-line tools.
 
-## � Supported Databases
+---
 
-<table>
-<tr>
-<td align="center"><strong>🐘 PostgreSQL</strong><br/>Relational SQL<br/><em>Users Management</em></td>
-<td align="center"><strong>🍃 MongoDB</strong><br/>Document Store<br/><em>Message System</em></td>
-<td align="center"><strong>🏛️ Cassandra</strong><br/>Wide-Column<br/><em>Log Storage</em></td>
-</tr>
-<tr>
-<td align="center"><strong>🔴 Redis</strong><br/>Key-Value Cache<br/><em>In-Memory Store</em></td>
-<td align="center"><strong>📈 InfluxDB</strong><br/>Time-Series<br/><em>CPU Metrics</em></td>
-<td align="center"><strong>🌐 Neo4j</strong><br/>Graph Database<br/><em>Social Networks</em></td>
-</tr>
-</table>
+## 🗃️ Supported Databases & Connection Details
+
+This project connects to the following databases, each with a dedicated demo script in `scripts/`:
+
+| Database   | Type           | Script                | Usage Example                |
+|------------|----------------|----------------------|------------------------------|
+| PostgreSQL | Relational     | `pg_demo.py`         | User management              |
+| MongoDB    | Document Store | `mongo_demo.py`      | Message system               |
+| Cassandra  | Wide-Column    | `cassandra_demo.py`  | Log storage                  |
+| Redis      | Key-Value      | `redis_demo.py`      | In-memory caching            |
+| InfluxDB   | Time-Series    | `influx_demo.py`     | CPU metrics                  |
+| Neo4j      | Graph          | `neo4j_demo.py`      | Social network (friendships) |
+
+All database containers are orchestrated via Docker Compose. Each script in `scripts/` demonstrates how to connect, perform CRUD operations, and interact with the respective database using Python.
+
+---
 
 ## 🚀 Quick Start
 
@@ -53,18 +57,13 @@ cd DbConnect
 ```bash
 docker compose up -d
 ```
-*This will start all 6 databases in the background*
+*This will start all 6 databases in the background as defined in `docker-compose.yml`*
 
 #### 3️⃣ Setup Python Environment
 ```bash
-# Create virtual environment
 python -m venv .venv
-
-# Activate virtual environment
 source .venv/bin/activate        # macOS/Linux
 # .venv\Scripts\activate         # Windows
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
@@ -79,137 +78,140 @@ Open your browser and navigate to:
 http://127.0.0.1:5000
 ```
 
+---
+
 ## ✨ Features
 
-<div align="center">
+- 🖱️ **Interactive Web UI**: Use Flask and HTMX for a modern, dynamic interface.
+- 💻 **CLI Interface**: Run database operations directly from the terminal using `main.py`.
+- 🐳 **Dockerized Setup**: All databases run in isolated containers for easy setup and teardown.
+- 🔌 **Real Database Connections**: Each script in `scripts/` connects to a real database instance.
+- 📚 **Educational Examples**: Each database demonstrates a real-world use case (see below).
+- 🔄 **Live Data Updates**: HTMX enables real-time data refresh in the web UI.
 
-| Feature | Description |
-|---------|-------------|
-| 🖱️ **Interactive Web UI** | Point-and-click interface for all databases |
-| ⚡ **Live Updates** | Real-time data refresh using HTMX |
-| 💻 **CLI Interface** | Terminal-based database operations |
-| 🐳 **Dockerized** | Zero-config database setup |
-| � **Multi-Paradigm** | Experience 6 different database types |
-
-</div>
+---
 
 ## 📁 Project Structure
 
 ```
 DbConnect/
-├── 🐳 docker-compose.yml     # Database orchestration
-├── 🌐 app.py                 # Flask web application
-├── 🖥️  main.py               # CLI interface
-├── 📋 requirements.txt       # Python dependencies
-├── 📁 scripts/               # Database operations
-│   ├── pg_demo.py           # PostgreSQL functions
-│   ├── mongo_demo.py        # MongoDB functions
-│   ├── cassandra_demo.py    # Cassandra functions
-│   ├── redis_demo.py        # Redis functions
-│   ├── influx_demo.py       # InfluxDB functions
-│   └── neo4j_demo.py        # Neo4j functions
-└── 📁 templates/
-    └── index.html           # Web UI template
+├── docker-compose.yml     # Database orchestration (all 6 DBs)
+├── app.py                 # Flask web application (web UI)
+├── main.py                # CLI interface for DB operations
+├── requirements.txt       # Python dependencies
+├── scripts/               # Database operation scripts
+│   ├── pg_demo.py         # PostgreSQL: user management
+│   ├── mongo_demo.py      # MongoDB: message system
+│   ├── cassandra_demo.py  # Cassandra: log storage
+│   ├── redis_demo.py      # Redis: caching
+│   ├── influx_demo.py     # InfluxDB: time-series metrics
+│   └── neo4j_demo.py      # Neo4j: social graph
+├── static/                # Frontend assets (JS, CSS)
+│   ├── script.js
+│   └── styles.css
+└── templates/
+    └── index.html         # Web UI template
 ```
+
+---
+
+## 🔌 Database Connection Details
+
+Each script in `scripts/` contains connection logic and example operations. Below are the connection details and sample usage for each database:
+
+### 🐘 PostgreSQL (`pg_demo.py`)
+- **Connection**: Uses `psycopg2` to connect to the PostgreSQL container.
+- **Example**: Add, list, and manage users.
+- **Default credentials**: See `docker-compose.yml` for user/password.
+
+### 🍃 MongoDB (`mongo_demo.py`)
+- **Connection**: Uses `pymongo` to connect to MongoDB.
+- **Example**: Send and retrieve messages from a collection.
+
+### 🏛️ Cassandra (`cassandra_demo.py`)
+- **Connection**: Uses `cassandra-driver` to connect to Cassandra.
+- **Example**: Add and view timestamped log entries.
+
+### 🔴 Redis (`redis_demo.py`)
+- **Connection**: Uses `redis-py` to connect to Redis.
+- **Example**: Cache and retrieve user data in-memory.
+
+### 📈 InfluxDB (`influx_demo.py`)
+- **Connection**: Uses `influxdb-client` to connect to InfluxDB.
+- **Example**: Add and view CPU metrics as time-series data.
+
+### 🌐 Neo4j (`neo4j_demo.py`)
+- **Connection**: Uses `neo4j` Python driver to connect to Neo4j.
+- **Example**: Create friendships and view the social network graph.
+
+---
 
 ## 🔄 Example Workflows
 
-<details>
-<summary><strong>🐘 PostgreSQL - User Management</strong></summary>
+### 🐘 PostgreSQL - User Management
+- Add User → Store user information
+- View Users → Display all users in JSON format
 
-```
-1. Add User → Store user information
-2. View Users → Display all users in JSON format
-```
-</details>
+### 🍃 MongoDB - Message System
+- Send Message → Store message in collection
+- View Messages → Display all messages
 
-<details>
-<summary><strong>🍃 MongoDB - Message System</strong></summary>
+### 🏛️ Cassandra - Log Management
+- Add Log Entry → Store timestamped logs
+- View Logs → Display recent log entries
 
-```
-1. Send Message → Store message in collection
-2. View Messages → Display all messages
-```
-</details>
+### 🔴 Redis - Caching
+- Cache User → Store user in memory
+- Retrieve User → Get cached user data
 
-<details>
-<summary><strong>🏛️ Cassandra - Log Management</strong></summary>
+### 📈 InfluxDB - Metrics
+- Add CPU Metric → Store time-series data
+- View Metrics → Display recent CPU usage
 
-```
-1. Add Log Entry → Store timestamped logs
-2. View Logs → Display recent log entries
-```
-</details>
+### 🌐 Neo4j - Social Graph
+- Create Friendship → Add relationship
+- View Network → Display friendship graph
 
-<details>
-<summary><strong>🔴 Redis - Caching</strong></summary>
+---
 
-```
-1. Cache User → Store user in memory
-2. Retrieve User → Get cached user data
-```
-</details>
+## 🛠️ Technology Stack
 
-<details>
-<summary><strong>📈 InfluxDB - Metrics</strong></summary>
+- **Backend**: Python 3.8+, Flask
+- **Frontend**: HTML5, HTMX, CSS
+- **Databases**: PostgreSQL, MongoDB, Cassandra, Redis, InfluxDB, Neo4j
+- **Infrastructure**: Docker, Docker Compose
 
-```
-1. Add CPU Metric → Store time-series data
-2. View Metrics → Display recent CPU usage
-```
-</details>
-
-<details>
-<summary><strong>🌐 Neo4j - Social Graph</strong></summary>
-
-```
-1. Create Friendship → Add relationship
-2. View Network → Display friendship graph
-```
-</details>
-
-## �️ Technology Stack
-
-<div align="center">
-
-### Backend
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-
-### Frontend
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![HTMX](https://img.shields.io/badge/HTMX-36C?style=for-the-badge&logo=htmx&logoColor=white)
-
-### Infrastructure
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-
-</div>
+---
 
 ## 🎓 Learning Outcomes
 
-After completing this project, you will have gained hands-on experience with:
+By completing this project, you will:
+- Understand the fundamentals and differences between six major database paradigms.
+- Learn how to connect and interact with each database using Python.
+- Gain experience with Docker-based orchestration for multi-database environments.
+- Build both web and CLI interfaces for database operations.
+- Explore real-world use cases for each database type.
 
-- ✅ **Database Fundamentals** - Understanding different database paradigms
-- ✅ **Docker Orchestration** - Managing multi-container applications
-- ✅ **Web Development** - Building interactive web applications with Flask
-- ✅ **API Integration** - Connecting to various database APIs
-- ✅ **Data Modeling** - Designing data structures for different use cases
-- ✅ **Performance Concepts** - Understanding when to use each database type
+---
 
 ## 📈 Database Comparison
 
-| Database | Best For | Performance | Scalability | Complexity |
-|----------|----------|-------------|-------------|------------|
-| PostgreSQL | Complex queries, ACID compliance | High | Vertical | Medium |
-| MongoDB | Document storage, flexible schema | High | Horizontal | Low |
-| Cassandra | High availability, write-heavy | Very High | Horizontal | High |
-| Redis | Caching, session storage | Extremely High | Limited | Low |
-| InfluxDB | Time-series data, IoT metrics | High | Horizontal | Medium |
-| Neo4j | Graph relationships, recommendations | Medium | Limited | High |
+| Database   | Best For                        | Performance      | Scalability   | Complexity |
+|------------|----------------------------------|------------------|---------------|------------|
+| PostgreSQL | Complex queries, ACID compliance | High             | Vertical      | Medium     |
+| MongoDB    | Document storage, flexible schema| High             | Horizontal    | Low        |
+| Cassandra  | High availability, write-heavy   | Very High        | Horizontal    | High       |
+| Redis      | Caching, session storage         | Extremely High   | Limited       | Low        |
+| InfluxDB   | Time-series data, IoT metrics    | High             | Horizontal    | Medium     |
+| Neo4j      | Graph relationships, recommendations | Medium      | Limited       | High       |
+
+---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+Contributions are welcome! Please submit a Pull Request or open an issue to discuss changes.
+
+---
 
 ## 📄 License
 
